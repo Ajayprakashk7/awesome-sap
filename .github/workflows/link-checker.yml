@@ -1,25 +1,23 @@
-name: Link Checker on Push
-
-# Il workflow si attiva solo al comando 'git push'
-on: 
+name: README quality checks
+on:
   push:
-    branches: [ "main", "master" ] # Specifica i tuoi rami principali
-
+  pull_request:
+permissions:
+  contents: read
 jobs:
   link-test:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          python-version: '3.x'
-
-      - name: Install dependencies
-        run: pip install requests
-
-      - name: Run link checker script
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4
+        with:
+          python-version: '3.12'
+      - name: Test link-checker behavior
+        run: python -m unittest discover -s tests -v
+      - name: Validate local references
         run: python test_links.py

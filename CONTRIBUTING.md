@@ -19,3 +19,25 @@ Thank you for considering contributing to the Awesome SAP list! Please take a mo
 - **Description:** A brief description of the content should be provided.
 - **Link:** A link to the content should be provided. If the content is not available online, please provide a link to the source code or documentation. (Preferably the official website)
 - **Category:** The content should be placed in the appropriate category.
+
+## Evidence and link maintenance
+
+Prefer public primary documentation, official project pages and original open-source
+repositories. Give readers a useful one-line description, identify gated or paid
+access, and note release/version limits where relevant. Do not use scraped copies of
+proprietary documentation, private customer information, credentials or actual SAP
+landscape screenshots. Disclose affiliation with a suggested project, and do not
+request stars, forks or endorsements in exchange for inclusion.
+
+Run the deterministic local-reference check before pushing:
+
+```sh
+python3 test_links.py
+python3 -m unittest discover -s tests -v
+```
+
+The checks validate README headings, local asset references and link syntax; they do
+not assert that external pages are accessible. Maintainers may explicitly run
+`python3 test_links.py --online-sap` for a bounded probe of approved public SAP HTTPS
+hosts. Restricted, transient and untested links require manual review; a confirmed
+404/410 is a candidate for correction after checking the official replacement.
